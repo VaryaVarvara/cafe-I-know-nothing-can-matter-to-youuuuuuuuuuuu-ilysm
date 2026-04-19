@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бронювання | Arôme Coffee</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 20, 20, 0.75);
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px 10px;
+}
+
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #eee;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 420px;
+    margin: 40px auto;
+    background: rgba(20, 10, 10, 0.85);
+    padding: 25px;
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+p {
+    text-align: center;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    background: #2e1a1a;
+    color: white;
+}
+
+.guests {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.guests button {
+    width: 40px;
+    height: 40px;
+    background: #3b1f1f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.guests span {
+    font-size: 18px;
+}
+
+.checkbox {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #5a2d2d;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #7a3b3b;
+}
+
+footer {
+    text-align: center;
+    margin: 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Arôme Coffee</h1>
+</header>
+
+<nav>
+<a href="index.html">Головна</a>
+<a href="menu.html">Меню</a>
+<a href="gallary.html">Галерея</a>
+<a href="booking.html">Бронювання</a>
+</nav>
+<div class="container">
+
+    <h2>Забронювати столик</h2>
+    <p>Зарезервуйте ідеальний час у нашій затишній кав'ярні</p>
+
+    <label>Ваше повне ім'я</label>
+    <input type="text" placeholder="Ім'я">
+
+    <label>Дата бронювання</label>
+    <input type="date">
+
+    <label>Бажаний час</label>
+    <input type="time">
+
+    <label>Кількість гостей</label>
+    <div class="guests">
+        <button onclick="changeGuests(-1)">−</button>
+        <span id="count">2</span>
+        <button onclick="changeGuests(1)">+</button>
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" id="agree">
+        <label for="agree">Я згоден з правилами та умовами</label>
+    </div>
+
+    <button class="submit">✓ Підтвердити бронювання</button>
+
+</div>
+
+<footer>
+    © 2026 Arôme Coffee
+</footer>
+
+<script>
+let count = 2;
+function changeGuests(n){
+    count += n;
+    if(count < 1) count = 1;
+    document.getElementById("count").innerText = count;
+}
+</script>
+
+</body>
+</html>
